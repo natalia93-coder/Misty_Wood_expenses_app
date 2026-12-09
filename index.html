@@ -6,66 +6,46 @@
   <title>Учет расходов</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--tg-theme-bg-color, #ffffff);
-      color: var(--tg-theme-text-color, #000000);
-      padding: 16px;
-      margin: 0;
-    }
-    h2 { margin: 0 0 16px; font-size: 20px; }
-    .field { margin-bottom: 14px; }
-    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
-    select, input, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-      font-size: 15px;
-      background: var(--tg-theme-secondary-bg-color, #f7f7f7);
-      color: var(--tg-theme-text-color, #000000);
-    }
-    textarea { resize: vertical; min-height: 64px; }
-    .pay-group {
-      display: flex;
-      gap: 10px;
-    }
-    .pay-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1.5px solid #0088cc;
-      background: transparent;
-      color: #0088cc;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .pay-btn.active {
-      background: #0088cc;
-      color: #ffffff;
-    }
-    .file-box {
-      border: 1.5px dashed #0088cc;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 14px;
-      color: #0088cc;
-    }
-    .file-name { margin-top: 6px; font-size: 13px; color: #555; word-break: break-all; }
-    .loader { text-align: center; padding: 30px 16px; color: #666; }
-  </style>
+:root{color-scheme:dark;--mw-accent:#39FF14;--mw-text:#fff;--mw-muted:#aaa;--mw-panel:#171717;--mw-border:#444}
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0 auto;padding:20px 16px 28px;max-width:560px;min-height:100vh;background:#000;color:var(--mw-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;right:-84px;top:-84px;width:210px;height:210px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,rgba(57,255,20,.23) 9px 11px,transparent 12px 15px);opacity:.8}
+.mw-head{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+.mw-icon{width:39px;height:39px;flex-shrink:0;color:var(--mw-accent)}
+.mw-head h2{font-size:25px;line-height:1.15;margin:0 0 5px;font-weight:700;letter-spacing:-.6px}
+.mw-sub{color:#b4b4b4;font-size:13px;margin:0}
+.field{margin-bottom:16px}
+.section{margin-bottom:22px}
+label{display:block;color:#eee;font-size:13px;font-weight:600;margin:0 0 7px}
+select,input,textarea{width:100%;min-height:44px;padding:12px;border:1px solid var(--mw-border);border-radius:11px;background:var(--mw-panel);color:#fff;font:inherit;font-size:15px;outline:none}
+.section select,.section input{margin-bottom:12px}
+select:focus,input:focus,textarea:focus{border-color:var(--mw-accent);box-shadow:0 0 0 2px #39ff1420}
+input::placeholder,textarea::placeholder{color:#929292}
+textarea{resize:vertical;min-height:78px}
+.pay-group{display:flex;gap:10px}
+.pay-btn{flex:1;padding:12px;border-radius:11px;border:1px solid #444;background:#171717;color:#eee;font-size:15px;font-weight:600;cursor:pointer}
+.pay-btn.active{border-color:var(--mw-accent);background:#142010;color:var(--mw-accent);box-shadow:0 0 12px #39ff1412}
+.file-box{padding:18px 12px;text-align:center;border:1px dashed #555;border-radius:13px;background:#171717;color:#eaeaea;cursor:pointer;font-size:14px}
+.file-box::before{content:"+";display:block;font-size:29px;font-weight:300;color:var(--mw-accent);line-height:1;margin-bottom:8px}
+.file-name{margin-top:7px;color:var(--mw-muted);font-size:12px;overflow-wrap:anywhere}
+.loader{padding:38px 12px;text-align:center;color:#bbb;font-size:14px}
+h3{font-size:18px;margin:0 0 10px}
+#minimum{font-size:13px;color:var(--mw-accent);margin:0 0 12px}
+.item-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 12px;border:1px solid #333;border-radius:12px;background:#171717;margin:0 0 8px}
+.item-row>span{min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.4}
+.qty-controls{display:flex;align-items:center;gap:9px;flex-shrink:0;background:#252525;border-radius:9px;padding:3px}
+.qty-controls>span{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.qty-btn{border:0;border-radius:7px;width:32px;height:34px;background:#363636;color:var(--mw-accent);font-size:20px;cursor:pointer}
+#order-total{border:1px solid #39ff1460;background:#101b0d;color:var(--mw-accent);border-radius:12px;padding:15px;font-size:20px;font-weight:700;text-align:right}
+</style>
 </head>
 <body>
 
   <div id="loading" class="loader">Проверка доступа и загрузка...</div>
 
   <div id="app" style="display: none;">
-    <h2>Внесение расхода</h2>
+    <header class="mw-head"><svg class="mw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v14a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2"/><path d="M22 13h-5a2 2 0 0 0 0 4h5"/></svg><div><h2>Расходы</h2><p class="mw-sub">Добавление расхода</p></div></header>
 
     <div class="field">
       <label for="exp-date">Дата расхода:</label>
@@ -100,7 +80,7 @@
     <div class="field">
       <label>Документ или фото чека (при наличии):</label>
       <div class="file-box" onclick="document.getElementById('doc-file').click()">
-        📎 Нажмите, чтобы прикрепить фото или PDF
+        Добавить фото или документ
         <div id="file-name" class="file-name">Файл не выбран</div>
       </div>
       <input type="file" id="doc-file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style="display: none;">
@@ -110,6 +90,11 @@
   <script>
     const tg = window.Telegram.WebApp;
     tg.expand();
+    // Фирменное оформление Telegram Mini App
+    try { tg.setHeaderColor("#000000"); } catch (_) {}
+    try { tg.setBackgroundColor("#000000"); } catch (_) {}
+    try { tg.setBottomBarColor("#000000"); } catch (_) {}
+    tg.MainButton.setParams({color:"#39FF14",text_color:"#000000"});
 
     // ВСТАВЬТЕ СЮДА СВОЮ ССЫЛКУ НА GOOGLE APPS SCRIPT (/exec)
     const GAS_URL = "https://script.google.com/macros/s/AKfycbx8SlTS4mePLa8pr22KqHvlLzAnbpI-lXmo4R5Z4AlKo_WiSYfI2yJscQjU1RHNUoecbA/exec";
@@ -190,7 +175,7 @@
               ${userId || "ID не определён"}
             </div>
             <br>
-            <button type="button" onclick="tg.close()" style="padding: 12px 28px; border: none; border-radius: 10px; background: #0088cc; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;">
+            <button type="button" onclick="tg.close()" style="padding: 12px 28px; border: none; border-radius: 10px; background: #39FF14; color: #000; font-size: 15px; font-weight: 600; cursor: pointer;">
               Закрыть
             </button>
           `;
@@ -219,7 +204,7 @@
         document.getElementById('loading').style.display = 'none';
         document.getElementById('app').style.display = 'block';
 
-        tg.MainButton.text = "ОТПРАВИТЬ РАСХОД";
+        tg.MainButton.text = "СОХРАНИТЬ РАСХОД";
         tg.MainButton.show();
       } catch (err) {
         document.getElementById('loading').innerText = "Ошибка загрузки справочников. Проверьте ссылку GAS_URL.";
