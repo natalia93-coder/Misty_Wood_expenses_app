@@ -38,6 +38,12 @@ h3{font-size:18px;margin:0 0 10px}
 .qty-controls>span{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
 .qty-btn{border:0;border-radius:7px;width:32px;height:34px;background:#363636;color:var(--mw-accent);font-size:20px;cursor:pointer}
 #order-total{border:1px solid #39ff1460;background:#101b0d;color:var(--mw-accent);border-radius:12px;padding:15px;font-size:20px;font-weight:700;text-align:right}
+
+/* MW mobile: prevent accidental double-tap zoom, keep scroll and pinch accessibility. */
+html,body{touch-action:manipulation;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+button,a,input,select,textarea,[role="button"],label{touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
