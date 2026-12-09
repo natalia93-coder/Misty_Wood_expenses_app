@@ -123,6 +123,7 @@
     let selectedPayment = "";
     let attachedFile = null;
     let isReadingFile = false;
+    let pendingRequestId = null; // Сохраняем ID при повторной попытке
 
     // Чтение прикреплённого файла в Base64
     document.getElementById('doc-file').addEventListener('change', (e) => {
@@ -257,7 +258,13 @@
         ? (user.username ? `@${user.username}` : `${user.first_name || ""} ${user.last_name || ""}`.trim())
         : "Неизвестно";
 
+      if (!pendingRequestId) {
+        pendingRequestId = Date.now() + "-" + userId + "-" +
+          Math.random().toString(36).slice(2);
+      }
+
       const payload = {
+        requestId: pendingRequestId,
         date: formattedDate,
         location: document.getElementById('location').value,
         paymentType: selectedPayment,
